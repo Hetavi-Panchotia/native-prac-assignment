@@ -7,38 +7,21 @@ import { useRouter } from 'expo-router';
 export default function HomeScreen () {
 
   const [name , setname] = useState('');
-  const [email, setemail] = useState('');
   const [biocheck , setbiocheck] = useState(false);
   const router = useRouter();
 
   useEffect(() => {
     const getUser = async () => {
-      try {
+      
         const data = await AsyncStorage.getItem('userdetails');
-        if (!data) {
-          router.replace('/auth/login');
-          return;
-        }
-
-        const userdetails = JSON.parse(data);
-        setname(userdetails.name);
-        setemail(userdetails.email);
-      } catch {
-        Alert.alert('Please log in again');
-        router.replace('/auth/login');
-      }
+        setname(JSON.parse(data).name);
+        
     };
-
     getUser();
-  }, [router]);
+  }, []);
 
   const handlelogout = async () => {
-    try {
-      await AsyncStorage.removeItem('userdetails');
       router.replace('/auth/login');
-    } catch {
-      Alert.alert('Logout failed', 'Unable to log out. Please try again.');
-    }
   };
 
   const handlebiometricauth = async() => {
@@ -75,7 +58,6 @@ export default function HomeScreen () {
       <Text>
         Welcome {name} !
       </Text>
-      <Text>{email}</Text>
 
       <Button title="unlock my data" onPress={handlebiometricauth}/>
 

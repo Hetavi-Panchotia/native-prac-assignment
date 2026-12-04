@@ -18,11 +18,6 @@ export default function SignupScreen (){
             return;
         }
 
-        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
-            Alert.alert("invalid email")
-            return;
-        }
-
         if(password.length < 6){
             Alert.alert("password must be at least 6 characters")
             return;
@@ -57,7 +52,7 @@ export default function SignupScreen (){
             <TextInput value={confirmpass} onChangeText={setconfirmpass} placeholder="confirm password" secureTextEntry/>
 
             <Button title="signup" onPress={handlesignup} />
-            <Link href="/auth/login">Already have an account? Log in</Link>
+            <Link href="/auth/login">Log in</Link>
 
         </View>
     )
