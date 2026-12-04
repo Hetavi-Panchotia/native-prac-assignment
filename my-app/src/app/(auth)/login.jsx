@@ -34,7 +34,7 @@ export default function LoginScreen() {
             <TextInput value={email} onChangeText={setemail} placeholder='email' />
             <TextInput value={password} onChangeText={setpassword} placeholder='password' secureTextEntry />
             <Button title='log in' onPress={handlelogin} />
-            <Link href="/auth/signup">Sign up</Link>
+            <Link href="/signup">Sign up</Link>
         </View>
     )
 }

@@ -36,7 +36,7 @@ export default function SignupScreen (){
 
         try {
             await AsyncStorage.setItem('userdetails', JSON.stringify(userdetails))
-            router.replace('/auth/login')
+            router.replace('/login')
         } catch {
             Alert.alert("signup failed")
         }
@@ -52,7 +52,7 @@ export default function SignupScreen (){
             <TextInput value={confirmpass} onChangeText={setconfirmpass} placeholder="confirm password" secureTextEntry/>
 
             <Button title="signup" onPress={handlesignup} />
-            <Link href="/auth/login">Log in</Link>
+            <Link href="/login">Log in</Link>
 
         </View>
     )

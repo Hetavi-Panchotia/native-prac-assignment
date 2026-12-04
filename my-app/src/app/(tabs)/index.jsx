@@ -21,7 +21,7 @@ export default function HomeScreen () {
   }, []);
 
   const handlelogout = async () => {
-      router.replace('/auth/login');
+      router.replace('/login');
   };
 
   const handlebiometricauth = async() => {
