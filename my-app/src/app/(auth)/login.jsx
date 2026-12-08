@@ -19,7 +19,7 @@ export default function LoginScreen() {
         const data = await AsyncStorage.getItem('userdetails')
         const res = JSON.parse(data)
 
-        if (res && email.trim().toLowerCase() === res.email.toLowerCase() && password === res.password) {
+        if (res && email.trim().toLowerCase() === res.email.toLowerCase() && password.trim() === res.password) {
             router.replace('/')
         }
         else {
@@ -29,7 +29,7 @@ export default function LoginScreen() {
     }
 
     return (
-        <View>
+        <View style={{flex:1 , justifyContent:'center' , alignItems:'center' , padding:20}}>
             <Text>LOG IN TO YOUR ACCOUNT</Text>
             <TextInput value={email} onChangeText={setemail} placeholder='email' />
             <TextInput value={password} onChangeText={setpassword} placeholder='password' secureTextEntry />

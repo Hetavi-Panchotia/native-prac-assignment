@@ -29,9 +29,9 @@ export default function SignupScreen (){
         }
 
         const userdetails = {
-            name,
+            name : name.trim(),
             email: email.trim().toLowerCase(),
-            password
+            password : password.trim()
         };
 
         try {
@@ -43,7 +43,7 @@ export default function SignupScreen (){
     }
 
     return (
-        <View>
+        <View style={{flex:1 , justifyContent:'center' , alignItems:'center' , padding:20}}>
             <Text> SIGN UP </Text>
 
             <TextInput value={name} onChangeText={setname} placeholder="name"/>

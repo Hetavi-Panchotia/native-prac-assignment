@@ -52,8 +52,12 @@ export default function HomeScreen () {
 
   }
 
+  const handleqrscan = () => {
+    router.replace('/qr');
+  }
+
   return (
-    <View>
+    <View style={{flex:1 , justifyContent:'center' , alignItems:'center' , padding:20}}>
 
       <Text>
         Welcome {name} !
@@ -67,7 +71,10 @@ export default function HomeScreen () {
         </View>
       )}
 
+      <Button title="scan qr" onPress={handleqrscan} />
+
       <Button title="Logout" onPress={handlelogout}/>
+
     </View>
   )
 }
